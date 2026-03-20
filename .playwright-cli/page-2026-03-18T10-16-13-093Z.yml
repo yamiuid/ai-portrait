@@ -1,0 +1,77 @@
+- generic [ref=e233]:
+  - generic [ref=e237]:
+    - button "返回" [ref=e238] [cursor=pointer]:
+      - img [ref=e239]
+      - generic [ref=e241]: 返回
+    - generic [ref=e242]:
+      - img [ref=e245]
+      - generic [ref=e249]: "2"
+      - generic [ref=e252]: "3"
+  - main [ref=e253]:
+    - generic [ref=e254]:
+      - generic [ref=e255]:
+        - heading "选择模板风格" [level=2] [ref=e256]
+        - generic [ref=e258]: 照片已就绪
+      - generic [ref=e260]:
+        - button "全部" [ref=e261] [cursor=pointer]
+        - button "证件照" [ref=e262] [cursor=pointer]
+        - button "商务" [ref=e263] [cursor=pointer]
+        - button "职业" [ref=e264] [cursor=pointer]
+        - button "通用" [ref=e265] [cursor=pointer]
+      - generic [ref=e266]:
+        - generic [ref=e267] [cursor=pointer]:
+          - generic [ref=e268]:
+            - img "白底证件照" [ref=e269]
+            - generic [ref=e270]: 证件照
+          - generic [ref=e271]:
+            - heading "白底证件照" [level=3] [ref=e272]
+            - paragraph [ref=e273]: 3:4 / 1024 x 1024
+        - generic [ref=e274] [cursor=pointer]:
+          - generic [ref=e275]:
+            - img "蓝底证件照" [ref=e276]
+            - generic [ref=e277]: 证件照
+          - generic [ref=e278]:
+            - heading "蓝底证件照" [level=3] [ref=e279]
+            - paragraph [ref=e280]: 3:4 / 1024 x 1024
+        - generic [ref=e281] [cursor=pointer]:
+          - generic [ref=e282]:
+            - img "商务正装" [ref=e283]
+            - generic [ref=e284]: 商务
+          - generic [ref=e285]:
+            - heading "商务正装" [level=3] [ref=e286]
+            - paragraph [ref=e287]: 4:5 / 1024 x 1024
+        - generic [ref=e288] [cursor=pointer]:
+          - generic [ref=e289]:
+            - img "高级灰背景" [ref=e290]
+            - generic [ref=e291]: 商务
+          - generic [ref=e292]:
+            - heading "高级灰背景" [level=3] [ref=e293]
+            - paragraph [ref=e294]: 4:5 / 1024 x 1024
+        - generic [ref=e295] [cursor=pointer]:
+          - generic [ref=e296]:
+            - img "教师形象照" [ref=e297]
+            - generic [ref=e298]: 职业
+          - generic [ref=e299]:
+            - heading "教师形象照" [level=3] [ref=e300]
+            - paragraph [ref=e301]: 4:5 / 1024 x 1024
+        - generic [ref=e302] [cursor=pointer]:
+          - generic [ref=e303]:
+            - img "医生形象照" [ref=e304]
+            - generic [ref=e305]: 职业
+          - generic [ref=e306]:
+            - heading "医生形象照" [level=3] [ref=e307]
+            - paragraph [ref=e308]: 4:5 / 1024 x 1024
+        - generic [ref=e309] [cursor=pointer]:
+          - generic [ref=e310]:
+            - img "简历头像" [ref=e311]
+            - generic [ref=e312]: 通用
+          - generic [ref=e313]:
+            - heading "简历头像" [level=3] [ref=e314]
+            - paragraph [ref=e315]: 1:1 / 1024 x 1024
+        - generic [ref=e316] [cursor=pointer]:
+          - generic [ref=e317]:
+            - img "社交头像" [ref=e318]
+            - generic [ref=e319]: 通用
+          - generic [ref=e320]:
+            - heading "社交头像" [level=3] [ref=e321]
+            - paragraph [ref=e322]: 1:1 / 1024 x 1024

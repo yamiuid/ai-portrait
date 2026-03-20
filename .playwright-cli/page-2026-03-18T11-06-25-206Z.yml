@@ -1,0 +1,76 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - img [ref=e9]
+        - generic [ref=e11]: AI形象照
+      - button "开始使用" [ref=e12] [cursor=pointer]
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - generic [ref=e17]: AI-Powered Portrait Generator
+        - heading "一张照片 生成专业形象照" [level=1] [ref=e18]:
+          - text: 一张照片
+          - text: 生成专业形象照
+        - paragraph [ref=e19]: 无需摄影棚，无需修图。选择模板，AI 即刻为你生成多套专业级形象照方案。
+        - generic [ref=e20]:
+          - button "立即生成" [ref=e21] [cursor=pointer]:
+            - generic [ref=e23]: 立即生成
+            - img [ref=e24]
+          - generic [ref=e26]: 注册送 2 次免费生成
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - img "白底证件照" [ref=e30]
+          - generic [ref=e31]: 白底证件照
+        - generic [ref=e32]:
+          - img "蓝底证件照" [ref=e33]
+          - generic [ref=e34]: 蓝底证件照
+        - generic [ref=e35]:
+          - img "商务正装" [ref=e36]
+          - generic [ref=e37]: 商务正装
+        - generic [ref=e38]:
+          - img "高级灰背景" [ref=e39]
+          - generic [ref=e40]: 高级灰背景
+        - generic [ref=e41]:
+          - img "教师形象照" [ref=e42]
+          - generic [ref=e43]: 教师形象照
+        - generic [ref=e44]:
+          - img "社交头像" [ref=e45]
+          - generic [ref=e46]: 社交头像
+    - img [ref=e48]
+  - generic [ref=e51]:
+    - generic [ref=e52]:
+      - heading "简单四步，完成专业形象照" [level=2] [ref=e53]
+      - paragraph [ref=e54]: 整个过程不超过一分钟
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]: "01"
+        - img [ref=e59]
+        - heading "上传照片" [level=3] [ref=e62]
+        - paragraph [ref=e63]: 支持 JPG / PNG 格式
+      - generic [ref=e64]:
+        - generic [ref=e65]: "02"
+        - img [ref=e67]
+        - heading "选择模板" [level=3] [ref=e73]
+        - paragraph [ref=e74]: 8 种专业风格
+      - generic [ref=e75]:
+        - generic [ref=e76]: "03"
+        - img [ref=e78]
+        - heading "AI 生成" [level=3] [ref=e80]
+        - paragraph [ref=e81]: 智能生成 4 张方案
+      - generic [ref=e82]:
+        - generic [ref=e83]: "04"
+        - img [ref=e85]
+        - heading "下载成片" [level=3] [ref=e88]
+        - paragraph [ref=e89]: 高清 JPG 一键保存
+    - button "开始制作" [ref=e91] [cursor=pointer]:
+      - text: 开始制作
+      - img [ref=e92]
+  - contentinfo [ref=e94]:
+    - paragraph [ref=e95]: AI形象照生成工具 / 照片仅用于生成，不会被存储
+    - navigation "SEO links" [ref=e96]:
+      - link "AI形象照" [ref=e97] [cursor=pointer]:
+        - /url: /
+      - link "在线证件照" [ref=e99] [cursor=pointer]:
+        - /url: /
+      - link "AI写真生成" [ref=e101] [cursor=pointer]:
+        - /url: /

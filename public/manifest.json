@@ -1,0 +1,30 @@
+{
+  "name": "AI形象照 - 在线AI证件照生成器",
+  "short_name": "AI形象照",
+  "description": "上传一张照片，AI智能生成专业证件照、商务照、社交头像等8种风格形象照",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "orientation": "portrait-primary",
+  "lang": "zh-CN",
+  "categories": ["photo", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

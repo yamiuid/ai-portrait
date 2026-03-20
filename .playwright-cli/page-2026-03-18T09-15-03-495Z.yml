@@ -1,0 +1,57 @@
+- generic [ref=e121]:
+  - generic [ref=e125]:
+    - button "返回" [ref=e126] [cursor=pointer]:
+      - img [ref=e127]
+      - generic [ref=e129]: 返回
+    - generic [ref=e130]:
+      - generic [ref=e132]: "1"
+      - generic [ref=e135]: "2"
+      - generic [ref=e138]: "3"
+  - main [ref=e139]:
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - heading "上传您的照片" [level=2] [ref=e142]
+        - paragraph [ref=e143]: 上传一张清晰正脸照片，AI 将基于此照片生成形象照
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - generic [ref=e215]:
+            - generic [ref=e216]:
+              - img "上传预览" [ref=e217]
+              - button [ref=e218] [cursor=pointer]:
+                - img [ref=e219]
+            - generic [ref=e222]:
+              - generic [ref=e223]:
+                - paragraph [ref=e224]: test_face.jpg
+                - paragraph [ref=e225]: 0.1 MB
+              - generic [ref=e226]: 已就绪
+          - generic [ref=e227]:
+            - button "重新选择" [ref=e228] [cursor=pointer]
+            - button "选择模板" [ref=e229] [cursor=pointer]:
+              - text: 选择模板
+              - img [ref=e230]
+        - generic [ref=e159]:
+          - heading "照片要求" [level=3] [ref=e160]
+          - generic [ref=e161]:
+            - generic [ref=e162]:
+              - img [ref=e164]
+              - paragraph [ref=e170]: 选择光线充足的环境
+            - generic [ref=e171]:
+              - img [ref=e173]
+              - paragraph [ref=e176]: 面部正对镜头，表情自然
+            - generic [ref=e177]:
+              - img [ref=e179]
+              - paragraph [ref=e184]: 避免佩戴墨镜或大面积遮挡
+            - generic [ref=e185]:
+              - img [ref=e187]
+              - paragraph [ref=e192]: 建议使用半身或大头照
+          - generic [ref=e194]:
+            - generic [ref=e195]:
+              - generic [ref=e196]:
+                - img [ref=e197]
+                - img [ref=e201]
+              - paragraph [ref=e203]: 正脸、清晰、光线好
+            - generic [ref=e204]:
+              - generic [ref=e205]:
+                - img [ref=e206]
+                - img [ref=e211]
+              - paragraph [ref=e214]: 多人、遮挡、模糊

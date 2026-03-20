@@ -1,0 +1,90 @@
+- generic [ref=e633]:
+  - generic [ref=e637]:
+    - button "返回" [ref=e638] [cursor=pointer]:
+      - img [ref=e639]
+      - generic [ref=e641]: 返回
+    - generic [ref=e642]:
+      - img [ref=e645]
+      - generic [ref=e649]: "2"
+      - generic [ref=e652]: "3"
+  - main [ref=e653]:
+    - generic [ref=e654]:
+      - generic [ref=e655]:
+        - heading "选择模板风格" [level=2] [ref=e656]
+        - generic [ref=e658]: 照片已就绪
+        - button "额度已用完，点击升级" [ref=e660] [cursor=pointer]:
+          - img [ref=e661]
+          - text: 额度已用完，点击升级
+      - generic [ref=e666]:
+        - button "全部" [ref=e667] [cursor=pointer]
+        - button "证件照" [ref=e668] [cursor=pointer]
+        - button "商务" [ref=e669] [cursor=pointer]
+        - button "职业" [ref=e670] [cursor=pointer]
+        - button "通用" [ref=e671] [cursor=pointer]
+      - generic [ref=e672]:
+        - generic [ref=e673] [cursor=pointer]:
+          - generic [ref=e674]:
+            - img "白底证件照" [ref=e675]
+            - img [ref=e677]
+            - generic [ref=e679]: 证件照
+          - generic [ref=e680]:
+            - heading "白底证件照" [level=3] [ref=e681]
+            - paragraph [ref=e682]: 3:4 / 1024 x 1024
+        - generic [ref=e683] [cursor=pointer]:
+          - generic [ref=e684]:
+            - img "蓝底证件照" [ref=e685]
+            - generic [ref=e686]: 证件照
+          - generic [ref=e687]:
+            - heading "蓝底证件照" [level=3] [ref=e688]
+            - paragraph [ref=e689]: 3:4 / 1024 x 1024
+        - generic [ref=e690] [cursor=pointer]:
+          - generic [ref=e691]:
+            - img "商务正装" [ref=e692]
+            - generic [ref=e693]: 商务
+          - generic [ref=e694]:
+            - heading "商务正装" [level=3] [ref=e695]
+            - paragraph [ref=e696]: 4:5 / 1024 x 1024
+        - generic [ref=e697] [cursor=pointer]:
+          - generic [ref=e698]:
+            - img "高级灰背景" [ref=e699]
+            - generic [ref=e700]: 商务
+          - generic [ref=e701]:
+            - heading "高级灰背景" [level=3] [ref=e702]
+            - paragraph [ref=e703]: 4:5 / 1024 x 1024
+        - generic [ref=e704] [cursor=pointer]:
+          - generic [ref=e705]:
+            - img "教师形象照" [ref=e706]
+            - generic [ref=e707]: 职业
+          - generic [ref=e708]:
+            - heading "教师形象照" [level=3] [ref=e709]
+            - paragraph [ref=e710]: 4:5 / 1024 x 1024
+        - generic [ref=e711] [cursor=pointer]:
+          - generic [ref=e712]:
+            - img "医生形象照" [ref=e713]
+            - generic [ref=e714]: 职业
+          - generic [ref=e715]:
+            - heading "医生形象照" [level=3] [ref=e716]
+            - paragraph [ref=e717]: 4:5 / 1024 x 1024
+        - generic [ref=e718] [cursor=pointer]:
+          - generic [ref=e719]:
+            - img "简历头像" [ref=e720]
+            - generic [ref=e721]: 通用
+          - generic [ref=e722]:
+            - heading "简历头像" [level=3] [ref=e723]
+            - paragraph [ref=e724]: 1:1 / 1024 x 1024
+        - generic [ref=e725] [cursor=pointer]:
+          - generic [ref=e726]:
+            - img "社交头像" [ref=e727]
+            - generic [ref=e728]: 通用
+          - generic [ref=e729]:
+            - heading "社交头像" [level=3] [ref=e730]
+            - paragraph [ref=e731]: 1:1 / 1024 x 1024
+  - generic [ref=e733]:
+    - generic [ref=e734]:
+      - img "白底证件照" [ref=e736]
+      - generic [ref=e737]:
+        - paragraph [ref=e738]: 白底证件照
+        - paragraph [ref=e739]: 证件照 / 1024x1024
+    - button "升级后生成" [ref=e740] [cursor=pointer]:
+      - text: 升级后生成
+      - img [ref=e741]

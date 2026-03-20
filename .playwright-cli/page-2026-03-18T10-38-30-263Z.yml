@@ -1,0 +1,69 @@
+- generic [ref=e341]:
+  - generic [ref=e345]:
+    - button "返回" [ref=e346] [cursor=pointer]:
+      - img [ref=e347]
+      - generic [ref=e349]: 返回
+    - generic [ref=e350]:
+      - img [ref=e353]
+      - img [ref=e358]
+      - generic [ref=e362]: "3"
+    - button "重新开始" [ref=e364] [cursor=pointer]
+  - main [ref=e365]:
+    - generic [ref=e366]:
+      - generic [ref=e367]:
+        - img [ref=e369]
+        - heading "生成完成" [level=2] [ref=e372]
+        - paragraph [ref=e373]: 为您生成了 4 套方案，点击选择后下载
+        - generic [ref=e376]: 商务正装
+      - generic [ref=e377]:
+        - generic [ref=e378] [cursor=pointer]:
+          - generic [ref=e379]:
+            - img "方案 1" [ref=e380]
+            - button [ref=e382]:
+              - img [ref=e383]
+            - generic [ref=e388]: "#01"
+          - generic [ref=e389]:
+            - generic [ref=e390]: 方案 1
+            - button "下载" [ref=e391]:
+              - img [ref=e392]
+              - text: 下载
+        - generic [ref=e395] [cursor=pointer]:
+          - generic [ref=e396]:
+            - img "方案 2" [ref=e397]
+            - button [ref=e399]:
+              - img [ref=e400]
+            - generic [ref=e405]: "#02"
+          - generic [ref=e406]:
+            - generic [ref=e407]: 方案 2
+            - button "下载" [ref=e408]:
+              - img [ref=e409]
+              - text: 下载
+        - generic [ref=e412] [cursor=pointer]:
+          - generic [ref=e413]:
+            - img "方案 3" [ref=e414]
+            - button [ref=e416]:
+              - img [ref=e417]
+            - generic [ref=e422]: "#03"
+          - generic [ref=e423]:
+            - generic [ref=e424]: 方案 3
+            - button "下载" [ref=e425]:
+              - img [ref=e426]
+              - text: 下载
+        - generic [ref=e429] [cursor=pointer]:
+          - generic [ref=e430]:
+            - img "方案 4" [ref=e431]
+            - button [ref=e433]:
+              - img [ref=e434]
+            - generic [ref=e439]: "#04"
+          - generic [ref=e440]:
+            - generic [ref=e441]: 方案 4
+            - button "下载" [ref=e442]:
+              - img [ref=e443]
+              - text: 下载
+  - generic [ref=e447]:
+    - button "再生成一组" [ref=e448] [cursor=pointer]:
+      - img [ref=e449]
+      - text: 再生成一组
+    - button "下载选中" [disabled] [ref=e455] [cursor=pointer]:
+      - img [ref=e456]
+      - text: 下载选中

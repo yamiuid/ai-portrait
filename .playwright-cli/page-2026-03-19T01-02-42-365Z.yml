@@ -1,0 +1,82 @@
+- generic [ref=e749]:
+  - generic [ref=e750]:
+    - generic [ref=e751]:
+      - generic [ref=e752]:
+        - img [ref=e754]
+        - generic [ref=e756]: AI形象照
+      - generic [ref=e757]:
+        - generic [ref=e758]:
+          - generic [ref=e759]: 测
+          - generic [ref=e760]: 测试用户
+        - button "退出" [ref=e761] [cursor=pointer]:
+          - img [ref=e762]
+          - text: 退出
+    - generic [ref=e765]:
+      - generic [ref=e766]:
+        - generic [ref=e769]: AI-Powered Portrait Generator
+        - heading "一张照片 生成专业形象照" [level=1] [ref=e770]:
+          - text: 一张照片
+          - text: 生成专业形象照
+        - paragraph [ref=e771]: 无需摄影棚，无需修图。选择模板，AI 即刻为你生成多套专业级形象照方案。
+        - generic [ref=e772]:
+          - button "立即生成" [ref=e773] [cursor=pointer]:
+            - generic [ref=e775]: 立即生成
+            - img [ref=e776]
+          - generic [ref=e778]: 已登录，享 5 次免费生成
+      - generic [ref=e780]:
+        - generic [ref=e781]:
+          - img "白底证件照" [ref=e782]
+          - generic [ref=e783]: 白底证件照
+        - generic [ref=e784]:
+          - img "蓝底证件照" [ref=e785]
+          - generic [ref=e786]: 蓝底证件照
+        - generic [ref=e787]:
+          - img "商务正装" [ref=e788]
+          - generic [ref=e789]: 商务正装
+        - generic [ref=e790]:
+          - img "高级灰背景" [ref=e791]
+          - generic [ref=e792]: 高级灰背景
+        - generic [ref=e793]:
+          - img "教师形象照" [ref=e794]
+          - generic [ref=e795]: 教师形象照
+        - generic [ref=e796]:
+          - img "社交头像" [ref=e797]
+          - generic [ref=e798]: 社交头像
+    - img [ref=e800]
+  - generic [ref=e803]:
+    - generic [ref=e804]:
+      - heading "简单四步，完成专业形象照" [level=2] [ref=e805]
+      - paragraph [ref=e806]: 整个过程不超过一分钟
+    - generic [ref=e807]:
+      - generic [ref=e808]:
+        - generic [ref=e809]: "01"
+        - img [ref=e811]
+        - heading "上传照片" [level=3] [ref=e814]
+        - paragraph [ref=e815]: 支持 JPG / PNG 格式
+      - generic [ref=e816]:
+        - generic [ref=e817]: "02"
+        - img [ref=e819]
+        - heading "选择模板" [level=3] [ref=e825]
+        - paragraph [ref=e826]: 8 种专业风格
+      - generic [ref=e827]:
+        - generic [ref=e828]: "03"
+        - img [ref=e830]
+        - heading "AI 生成" [level=3] [ref=e832]
+        - paragraph [ref=e833]: 智能生成 4 张方案
+      - generic [ref=e834]:
+        - generic [ref=e835]: "04"
+        - img [ref=e837]
+        - heading "下载成片" [level=3] [ref=e840]
+        - paragraph [ref=e841]: 高清 JPG 一键保存
+    - button "开始制作" [ref=e843] [cursor=pointer]:
+      - text: 开始制作
+      - img [ref=e844]
+  - contentinfo [ref=e846]:
+    - paragraph [ref=e847]: AI形象照生成工具 / 照片仅用于生成，不会被存储
+    - navigation "SEO links" [ref=e848]:
+      - link "AI形象照" [ref=e849] [cursor=pointer]:
+        - /url: /
+      - link "在线证件照" [ref=e851] [cursor=pointer]:
+        - /url: /
+      - link "AI写真生成" [ref=e853] [cursor=pointer]:
+        - /url: /

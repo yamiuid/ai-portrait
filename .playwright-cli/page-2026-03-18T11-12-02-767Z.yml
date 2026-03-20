@@ -1,0 +1,197 @@
+- generic [ref=e2]:
+  - generic [ref=e484]:
+    - button [ref=e485] [cursor=pointer]:
+      - img [ref=e486]
+    - generic [ref=e489]:
+      - img [ref=e491]
+      - heading "升级获取无水印高清图" [level=2] [ref=e493]
+      - paragraph [ref=e494]: 您还有 1 次免费生成额度（带水印）
+    - generic [ref=e495]:
+      - generic [ref=e496]:
+        - generic [ref=e497]:
+          - generic [ref=e498]:
+            - heading "单次购买" [level=3] [ref=e499]
+            - generic [ref=e500]:
+              - generic [ref=e501]: ¥
+              - generic [ref=e502]: "9.9"
+          - list [ref=e503]:
+            - listitem [ref=e504]:
+              - img [ref=e505]
+              - generic [ref=e507]: 1 次生成（4 张方案图）
+            - listitem [ref=e508]:
+              - img [ref=e509]
+              - generic [ref=e511]: 无水印高清下载
+            - listitem [ref=e512]:
+              - img [ref=e513]
+              - generic [ref=e515]: 全部 8 种模板
+          - button "立即购买" [ref=e516] [cursor=pointer]:
+            - img [ref=e517]
+            - text: 立即购买
+        - generic [ref=e519]:
+          - generic [ref=e520]: 推荐
+          - generic [ref=e521]:
+            - heading "基础包" [level=3] [ref=e522]
+            - generic [ref=e523]:
+              - generic [ref=e524]: ¥
+              - generic [ref=e525]: "29.9"
+          - list [ref=e526]:
+            - listitem [ref=e527]:
+              - img [ref=e528]
+              - generic [ref=e530]: 5 次生成（20 张方案图）
+            - listitem [ref=e531]:
+              - img [ref=e532]
+              - generic [ref=e534]: 无水印高清下载
+            - listitem [ref=e535]:
+              - img [ref=e536]
+              - generic [ref=e538]: 全部 8 种模板
+            - listitem [ref=e539]:
+              - img [ref=e540]
+              - generic [ref=e542]: 30 天有效期
+          - button "立即购买" [ref=e543] [cursor=pointer]:
+            - img [ref=e544]
+            - text: 立即购买
+        - generic [ref=e546]:
+          - generic [ref=e547]:
+            - heading "高级月卡" [level=3] [ref=e548]
+            - generic [ref=e549]:
+              - generic [ref=e550]: ¥
+              - generic [ref=e551]: "49.9"
+              - generic [ref=e552]: /月
+          - list [ref=e553]:
+            - listitem [ref=e554]:
+              - img [ref=e555]
+              - generic [ref=e557]: 不限生成次数
+            - listitem [ref=e558]:
+              - img [ref=e559]
+              - generic [ref=e561]: 无水印高清下载
+            - listitem [ref=e562]:
+              - img [ref=e563]
+              - generic [ref=e565]: 全部 8 种模板
+            - listitem [ref=e566]:
+              - img [ref=e567]
+              - generic [ref=e569]: 优先生成队列
+          - button "立即购买" [ref=e570] [cursor=pointer]:
+            - img [ref=e571]
+            - text: 立即购买
+        - generic [ref=e573]:
+          - generic [ref=e574]:
+            - heading "年卡" [level=3] [ref=e575]
+            - generic [ref=e576]:
+              - generic [ref=e577]: ¥
+              - generic [ref=e578]: "299"
+              - generic [ref=e579]: /年
+          - list [ref=e580]:
+            - listitem [ref=e581]:
+              - img [ref=e582]
+              - generic [ref=e584]: 不限生成次数
+            - listitem [ref=e585]:
+              - img [ref=e586]
+              - generic [ref=e588]: 无水印高清下载
+            - listitem [ref=e589]:
+              - img [ref=e590]
+              - generic [ref=e592]: 全部 8 种模板
+            - listitem [ref=e593]:
+              - img [ref=e594]
+              - generic [ref=e596]: 优先生成队列
+            - listitem [ref=e597]:
+              - img [ref=e598]
+              - generic [ref=e600]: 月均仅 24.9 元
+          - button "立即购买" [ref=e601] [cursor=pointer]:
+            - img [ref=e602]
+            - text: 立即购买
+      - paragraph [ref=e604]: 购买后立即生效 / 支持支付宝、微信支付、信用卡 / 如有问题请联系客服
+  - generic [ref=e353]:
+    - generic [ref=e357]:
+      - button "返回" [ref=e358] [cursor=pointer]:
+        - img [ref=e359]
+        - generic [ref=e361]: 返回
+      - generic [ref=e362]:
+        - img [ref=e365]
+        - img [ref=e370]
+        - generic [ref=e374]: "3"
+      - button "重新开始" [ref=e376] [cursor=pointer]
+    - main [ref=e377]:
+      - generic [ref=e378]:
+        - generic [ref=e379]:
+          - img [ref=e381]
+          - heading "生成完成" [level=2] [ref=e384]
+          - paragraph [ref=e385]: 为您生成了 4 套方案，点击选择后下载
+          - generic [ref=e388]: 白底证件照
+        - generic [ref=e390]:
+          - img [ref=e391]
+          - generic [ref=e393]:
+            - paragraph [ref=e394]: 当前为免费版，下载图片带水印
+            - paragraph [ref=e395]: 升级后可下载无水印高清原图
+          - button "立即升级" [ref=e396] [cursor=pointer]
+        - generic [ref=e397]:
+          - generic [ref=e398] [cursor=pointer]:
+            - generic [ref=e399]:
+              - img "方案 1" [ref=e400]
+              - generic:
+                - generic:
+                  - paragraph: AI形象照
+                  - paragraph: ai-portrait.com
+              - button [ref=e402]:
+                - img [ref=e403]
+              - generic [ref=e408]: "#01"
+            - generic [ref=e409]:
+              - generic [ref=e410]: 方案 1
+              - button "解锁" [ref=e411]:
+                - img [ref=e412]
+                - text: 解锁
+          - generic [ref=e415] [cursor=pointer]:
+            - generic [ref=e416]:
+              - img "方案 2" [ref=e417]
+              - generic:
+                - generic:
+                  - paragraph: AI形象照
+                  - paragraph: ai-portrait.com
+              - button [ref=e419]:
+                - img [ref=e420]
+              - generic [ref=e425]: "#02"
+            - generic [ref=e426]:
+              - generic [ref=e427]: 方案 2
+              - button "解锁" [ref=e428]:
+                - img [ref=e429]
+                - text: 解锁
+          - generic [ref=e432] [cursor=pointer]:
+            - generic [ref=e433]:
+              - img "方案 3" [ref=e434]
+              - generic:
+                - generic:
+                  - paragraph: AI形象照
+                  - paragraph: ai-portrait.com
+              - button [ref=e436]:
+                - img [ref=e437]
+              - generic [ref=e442]: "#03"
+            - generic [ref=e443]:
+              - generic [ref=e444]: 方案 3
+              - button "解锁" [ref=e445]:
+                - img [ref=e446]
+                - text: 解锁
+          - generic [ref=e449] [cursor=pointer]:
+            - generic [ref=e450]:
+              - img "方案 4" [ref=e451]
+              - generic:
+                - generic:
+                  - paragraph: AI形象照
+                  - paragraph: ai-portrait.com
+              - button [ref=e453]:
+                - img [ref=e454]
+              - generic [ref=e459]: "#04"
+            - generic [ref=e460]:
+              - generic [ref=e461]: 方案 4
+              - button "解锁" [ref=e462]:
+                - img [ref=e463]
+                - text: 解锁
+    - generic [ref=e467]:
+      - button "再生成一组" [ref=e468] [cursor=pointer]:
+        - img [ref=e469]
+        - text: 再生成一组
+      - generic [ref=e474]:
+        - button "升级去水印" [active] [ref=e475] [cursor=pointer]:
+          - img [ref=e476]
+          - text: 升级去水印
+        - button "解锁下载" [disabled] [ref=e478] [cursor=pointer]:
+          - img [ref=e479]
+          - text: 解锁下载
