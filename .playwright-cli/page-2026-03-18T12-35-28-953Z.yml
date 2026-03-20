@@ -1,8 +1,0 @@
-- generic [ref=e332]:
-  - img [ref=e344]
-  - heading "正在分析面部特征..." [level=2] [ref=e347]
-  - paragraph [ref=e348]: 模板：白底证件照
-  - generic [ref=e350]:
-    - generic [ref=e351]: 生成进度
-    - generic [ref=e352]: 10%
-  - paragraph [ref=e355]: 正在全力生成中，请勿关闭页面

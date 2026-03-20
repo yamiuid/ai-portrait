@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.playwright-cli/
+test_face.jpg
+test_photo.jpg
+preview/

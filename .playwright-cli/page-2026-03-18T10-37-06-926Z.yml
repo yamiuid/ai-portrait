@@ -1,8 +1,0 @@
-- generic [ref=e315]:
-  - img [ref=e327]
-  - heading "正在分析面部特征..." [level=2] [ref=e330]
-  - paragraph [ref=e331]: 模板：商务正装
-  - generic [ref=e333]:
-    - generic [ref=e334]: 生成进度
-    - generic [ref=e335]: 10%
-  - paragraph [ref=e338]: 正在全力生成中，请勿关闭页面

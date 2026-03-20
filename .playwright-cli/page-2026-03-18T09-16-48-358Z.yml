@@ -1,8 +1,0 @@
-- generic [ref=e375]:
-  - img [ref=e387]
-  - heading "正在生成形象照..." [level=2] [ref=e390]
-  - paragraph [ref=e391]: 模板：蓝底证件照
-  - generic [ref=e393]:
-    - generic [ref=e394]: 生成进度
-    - generic [ref=e395]: 55%
-  - paragraph [ref=e398]: 正在全力生成中，请勿关闭页面
