@@ -28,7 +28,7 @@ export interface GenerationError {
 // ============================================================
 const API_CONFIG = {
   baseUrl: 'https://api.gpt.ge',
-  apiKey: 'sk-GCypf01ZHhGwYsZP034d9d7dC4De416dA0F71f693a2336A1',
+  apiKey: import.meta.env.VITE_API_KEY || '',
   model: 'nano-banana-2',
   size: '1024x1024' as const,
   timeout: 60000,
