@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import type { Template } from '../data/templates';
-import { getRemainingCredits, canGenerate, consumeCredit, shouldShowWatermark, upgradeToRegistered, resetToAnonymous } from '../services/credits';
-import { getCurrentUser, logout as authLogout, type User } from '../services/auth';
+import { getRemainingCredits, canGenerate, consumeCredit, shouldShowWatermark, resetToAnonymous, fetchAndCacheCredits } from '../services/credits';
+import { getCurrentUserSync, logout as authLogout, onAuthStateChange, type User } from '../services/auth';
 
 export type AppStep = 'landing' | 'upload' | 'template' | 'generating' | 'results';
 
@@ -55,7 +55,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [showWatermark, setShowWatermark] = useState(() => shouldShowWatermark());
 
   // Auth state
-  const [user, setUser] = useState<User | null>(() => getCurrentUser());
+  const [user, setUser] = useState<User | null>(() => getCurrentUserSync());
   const [authOpen, setAuthOpenState] = useState(false);
   const [authPrompt, setAuthPrompt] = useState<string | undefined>();
 
@@ -69,6 +69,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const ok = consumeCredit();
     if (ok) refreshCredits();
     return ok;
+  }, [refreshCredits]);
+
+  // Listen for Supabase auth state changes (handles OAuth redirect callback)
+  useEffect(() => {
+    const { data: { subscription } } = onAuthStateChange(async (authUser) => {
+      setUser(authUser);
+      if (authUser) {
+        await fetchAndCacheCredits(authUser.id);
+        refreshCredits();
+      } else {
+        refreshCredits();
+      }
+    });
+
+    // On mount, if user is already logged in, fetch credits from DB
+    const initUser = getCurrentUserSync();
+    if (initUser) {
+      fetchAndCacheCredits(initUser.id).then(() => refreshCredits());
+    }
+
+    return () => {
+      subscription.unsubscribe();
+    };
   }, [refreshCredits]);
 
   const setStep = useCallback((step: AppStep) => {
@@ -113,22 +136,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAuthPrompt(prompt);
   }, []);
 
-  const handleAuthSuccess = useCallback((loggedInUser: User) => {
+  const handleAuthSuccess = useCallback(async (loggedInUser: User) => {
     setUser(loggedInUser);
     setAuthOpenState(false);
     setAuthPrompt(undefined);
-    // Upgrade credits from anonymous (1) to registered (5)
-    upgradeToRegistered();
+    // Fetch/create credits in Supabase DB
+    await fetchAndCacheCredits(loggedInUser.id);
     refreshCredits();
   }, [refreshCredits]);
 
-  const handleLogout = useCallback(() => {
-    authLogout();
+  const handleLogout = useCallback(async () => {
+    await authLogout();
     setUser(null);
-    // Reset credits storage so next visit starts as anonymous
     resetToAnonymous();
     refreshCredits();
-    // Go back to landing
     setState(initialState);
   }, [refreshCredits]);
 

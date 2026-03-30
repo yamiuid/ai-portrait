@@ -34,46 +34,47 @@ export default function AuthModal({ open, onClose, onAuthSuccess, prompt }: Auth
     setError(null);
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
 
-    // Slight delay for UX
-    setTimeout(() => {
+    try {
       let result;
       if (mode === 'register') {
-        result = registerWithEmail(email, password, name);
+        result = await registerWithEmail(email, password, name);
       } else {
-        result = loginWithEmail(email, password);
+        result = await loginWithEmail(email, password);
       }
 
-      setLoading(false);
       if (result.ok) {
         resetForm();
         onAuthSuccess(result.user);
       } else {
         setError(result.error);
       }
-    }, 400);
+    } catch {
+      setError('网络错误，请重试');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleGoogleLogin = () => {
+  const handleGoogleLogin = async () => {
     setError(null);
     setLoading(true);
 
-    // In production: opens Google OAuth popup
-    // For MVP: simulated mock login
-    setTimeout(() => {
-      const result = loginWithGoogle();
-      setLoading(false);
-      if (result.ok) {
-        resetForm();
-        onAuthSuccess(result.user);
-      } else {
+    try {
+      const result = await loginWithGoogle();
+      if (!result.ok) {
         setError(result.error);
+        setLoading(false);
       }
-    }, 600);
+      // If ok, browser will redirect to Google OAuth — no further action needed
+    } catch {
+      setError('网络错误，请重试');
+      setLoading(false);
+    }
   };
 
   return (

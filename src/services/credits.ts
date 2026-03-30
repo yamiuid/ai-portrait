@@ -1,8 +1,9 @@
 /**
  * Credits System Service
  *
- * localStorage-based implementation for MVP.
- * Replace with real backend API calls when ready.
+ * Hybrid approach:
+ * - Anonymous users: localStorage (1 free trial)
+ * - Logged-in users: Supabase database (5 free credits)
  *
  * Credits model:
  * - Anonymous users get 1 free trial generation
@@ -12,23 +13,23 @@
  * - Free users see watermarked images; paid downloads are clean
  */
 
+import { supabase } from '../lib/supabase';
 import { isLoggedIn } from './auth';
 
-const STORAGE_KEY = 'ai_portrait_credits';
-const ANONYMOUS_FREE_CREDITS = 1; // Anonymous visitors get 1 trial generation
-const REGISTERED_FREE_CREDITS = 5; // Registered users get 5 free generations
-const COST_PER_GENERATION = 1; // 1 credit = 1 generation (4 images)
+const LOCAL_STORAGE_KEY = 'ai_portrait_credits';
+const ANONYMOUS_FREE_CREDITS = 1;
+const REGISTERED_FREE_CREDITS = 5;
+const COST_PER_GENERATION = 1;
 
-/** Get the appropriate free credits based on login status */
-function getFreeCredits(): number {
-  return isLoggedIn() ? REGISTERED_FREE_CREDITS : ANONYMOUS_FREE_CREDITS;
-}
+// ============================================================
+// Types
+// ============================================================
 
 export interface UserCredits {
   total: number;
   used: number;
-  isPro: boolean; // Active subscription
-  proExpiresAt: string | null; // ISO date string
+  isPro: boolean;
+  proExpiresAt: string | null;
   createdAt: string;
 }
 
@@ -37,8 +38,8 @@ export interface PricingPlan {
   name: string;
   price: number;
   currency: string;
-  credits: number | null; // null = unlimited (subscription)
-  period: string | null; // null = one-time, 'month' | 'year'
+  credits: number | null;
+  period: string | null;
   popular: boolean;
   features: string[];
 }
@@ -107,44 +108,118 @@ export const PRICING_PLANS: PricingPlan[] = [
 ];
 
 // ============================================================
-// Credits management (localStorage)
+// Local credits (anonymous users)
 // ============================================================
 
-function getStoredCredits(): UserCredits {
+function getLocalCredits(): UserCredits {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (raw) return JSON.parse(raw);
-  } catch {
-    // ignore parse errors
-  }
-  // First visit: initialize with free credits based on login status
+  } catch { /* ignore */ }
   const initial: UserCredits = {
-    total: getFreeCredits(),
+    total: ANONYMOUS_FREE_CREDITS,
     used: 0,
     isPro: false,
     proExpiresAt: null,
     createdAt: new Date().toISOString(),
   };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(initial));
   return initial;
 }
 
-function saveCredits(credits: UserCredits): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(credits));
+function saveLocalCredits(credits: UserCredits): void {
+  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(credits));
 }
 
-/** Get current credits state */
-export function getCredits(): UserCredits {
-  const credits = getStoredCredits();
-  // Check if pro subscription has expired
+// ============================================================
+// Supabase credits (logged-in users)
+// ============================================================
+
+/** Ensure a credits row exists for the current user */
+export async function ensureUserCredits(userId: string): Promise<void> {
+  const { data } = await supabase
+    .from('user_credits')
+    .select('user_id')
+    .eq('user_id', userId)
+    .single();
+
+  if (!data) {
+    await supabase.from('user_credits').insert({
+      user_id: userId,
+      total: REGISTERED_FREE_CREDITS,
+      used: 0,
+      is_pro: false,
+      pro_expires_at: null,
+    });
+  }
+}
+
+/** Fetch credits from Supabase for the current user */
+async function getSupabaseCredits(userId: string): Promise<UserCredits | null> {
+  const { data, error } = await supabase
+    .from('user_credits')
+    .select('*')
+    .eq('user_id', userId)
+    .single();
+
+  if (error || !data) return null;
+
+  const credits: UserCredits = {
+    total: data.total,
+    used: data.used,
+    isPro: data.is_pro,
+    proExpiresAt: data.pro_expires_at,
+    createdAt: data.created_at,
+  };
+
+  // Check pro expiry
   if (credits.isPro && credits.proExpiresAt) {
     if (new Date(credits.proExpiresAt) < new Date()) {
       credits.isPro = false;
       credits.proExpiresAt = null;
-      saveCredits(credits);
+      await supabase
+        .from('user_credits')
+        .update({ is_pro: false, pro_expires_at: null })
+        .eq('user_id', userId);
     }
   }
+
   return credits;
+}
+
+async function saveSupabaseCredits(userId: string, credits: UserCredits): Promise<void> {
+  await supabase
+    .from('user_credits')
+    .update({
+      total: credits.total,
+      used: credits.used,
+      is_pro: credits.isPro,
+      pro_expires_at: credits.proExpiresAt,
+    })
+    .eq('user_id', userId);
+}
+
+// ============================================================
+// Unified sync API (reads from cache/localStorage)
+// For components that need synchronous access
+// ============================================================
+
+// In-memory cache of the logged-in user's credits
+let cachedCredits: UserCredits | null = null;
+let cachedUserId: string | null = null;
+
+/** Update the in-memory credits cache (called after async fetch) */
+export function setCachedCredits(userId: string | null, credits: UserCredits | null): void {
+  cachedUserId = userId;
+  cachedCredits = credits;
+}
+
+/** Get credits synchronously (from cache for logged-in, localStorage for anonymous) */
+export function getCredits(): UserCredits {
+  if (isLoggedIn() && cachedCredits) {
+    return { ...cachedCredits };
+  }
+  return getLocalCredits();
 }
 
 /** Get remaining available generations */
@@ -159,26 +234,40 @@ export function canGenerate(): boolean {
   return getRemainingCredits() > 0;
 }
 
-/** Check if user has paid (pro or has purchased credits beyond free tier) */
+/** Check if user has paid */
 export function isPaidUser(): boolean {
   const credits = getCredits();
-  return credits.isPro || credits.total > getFreeCredits();
+  const freeCredits = isLoggedIn() ? REGISTERED_FREE_CREDITS : ANONYMOUS_FREE_CREDITS;
+  return credits.isPro || credits.total > freeCredits;
 }
 
-/** Consume 1 credit for a generation */
+/** Check if should show watermark */
+export function shouldShowWatermark(): boolean {
+  const credits = getCredits();
+  if (credits.isPro) return false;
+  const freeCredits = isLoggedIn() ? REGISTERED_FREE_CREDITS : ANONYMOUS_FREE_CREDITS;
+  if (credits.total > freeCredits) return false;
+  return true;
+}
+
+/** Consume 1 credit (sync for anonymous, updates cache for logged-in) */
 export function consumeCredit(): boolean {
   const credits = getCredits();
   if (credits.isPro) return true;
   if (credits.total - credits.used < COST_PER_GENERATION) return false;
   credits.used += COST_PER_GENERATION;
-  saveCredits(credits);
+
+  if (isLoggedIn() && cachedUserId) {
+    cachedCredits = credits;
+    // Fire-and-forget DB update
+    saveSupabaseCredits(cachedUserId, credits).catch(console.error);
+  } else {
+    saveLocalCredits(credits);
+  }
   return true;
 }
 
-/**
- * Add credits after purchase (mock).
- * In production, this would be called after Stripe webhook confirms payment.
- */
+/** Add credits after purchase */
 export function addCredits(planId: string): void {
   const plan = PRICING_PLANS.find((p) => p.id === planId);
   if (!plan) return;
@@ -186,7 +275,6 @@ export function addCredits(planId: string): void {
   const credits = getCredits();
 
   if (plan.period) {
-    // Subscription
     credits.isPro = true;
     const now = new Date();
     if (plan.period === 'month') {
@@ -196,22 +284,40 @@ export function addCredits(planId: string): void {
     }
     credits.proExpiresAt = now.toISOString();
   } else if (plan.credits) {
-    // One-time credit pack
     credits.total += plan.credits;
   }
 
-  saveCredits(credits);
+  if (isLoggedIn() && cachedUserId) {
+    cachedCredits = credits;
+    saveSupabaseCredits(cachedUserId, credits).catch(console.error);
+  } else {
+    saveLocalCredits(credits);
+  }
 }
 
-/** Check if this is a free-tier generation (should show watermark) */
-export function shouldShowWatermark(): boolean {
-  const credits = getCredits();
-  // Pro users never see watermark
-  if (credits.isPro) return false;
-  // Users who purchased extra credits don't see watermark
-  if (credits.total > getFreeCredits()) return false;
-  // Free tier users see watermark
-  return true;
+// ============================================================
+// Async operations for auth transitions
+// ============================================================
+
+/** Fetch and cache credits for a logged-in user */
+export async function fetchAndCacheCredits(userId: string): Promise<UserCredits> {
+  await ensureUserCredits(userId);
+  const credits = await getSupabaseCredits(userId);
+  const result = credits || {
+    total: REGISTERED_FREE_CREDITS,
+    used: 0,
+    isPro: false,
+    proExpiresAt: null,
+    createdAt: new Date().toISOString(),
+  };
+  setCachedCredits(userId, result);
+  return result;
+}
+
+/** Clear cache on logout */
+export function resetToAnonymous(): void {
+  setCachedCredits(null, null);
+  localStorage.removeItem(LOCAL_STORAGE_KEY);
 }
 
 /** Format price for display */
@@ -220,27 +326,4 @@ export function formatPrice(price: number): string {
   return price.toFixed(1);
 }
 
-/**
- * Upgrade credits from anonymous to registered user.
- * Called after successful login/registration.
- * Grants the difference between registered and anonymous free credits.
- */
-export function upgradeToRegistered(): void {
-  const credits = getCredits();
-  // Only upgrade if user hasn't purchased anything extra
-  if (credits.total <= ANONYMOUS_FREE_CREDITS && !credits.isPro) {
-    credits.total = REGISTERED_FREE_CREDITS;
-    saveCredits(credits);
-  }
-}
-
-/**
- * Reset credits to anonymous level.
- * Called after logout.
- */
-export function resetToAnonymous(): void {
-  localStorage.removeItem(STORAGE_KEY);
-}
-
-/** Cost per generation for display */
 export { COST_PER_GENERATION, ANONYMOUS_FREE_CREDITS, REGISTERED_FREE_CREDITS };
